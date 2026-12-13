@@ -4,7 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Kendaraan;
 use App\Models\Peminjaman;
-use App\Models\Service;
+use Carbon\Carbon;
+
 
 class DashboardController extends Controller
 {
@@ -15,15 +16,21 @@ class DashboardController extends Controller
         $terpakai = Kendaraan::where('status_kendaraan', 'terpakai')->count();
         $service = Kendaraan::where('status_kendaraan', 'service')->count();
 
+        // Ambil semua data kendaraan 
+        $kendaraans = Kendaraan::paginate(5);
+
+        // Mengambil data kendaraan dengan pajak hampir jatuh tempo (30 hari ke depan)
+        $today = Carbon::now();
+        $thirtyDaysLater = Carbon::now()->addDays(30);
+
+        $pajakHampirJatuhTempo = Kendaraan::whereBetween('pajak_jatuh_tempo', [$today, $thirtyDaysLater])
+            ->orderBy('pajak_jatuh_tempo')
+            ->paginate(5);
+
         // Ambil peminjaman yang masih aktif (status: dipinjam)
         $peminjaman_terakhir = Peminjaman::where('status_pinjam', 'dipinjam')
             ->with('kendaraan')
-            ->latest()
-            ->take(5)
-            ->get();
-
-        // Ambil semua kendaraan untuk modal form peminjaman
-        $kendaraan = Kendaraan::all();
+            ->paginate(5);
 
         return view('pages.dashboard', compact(
             'total',
@@ -31,7 +38,8 @@ class DashboardController extends Controller
             'terpakai',
             'service',
             'peminjaman_terakhir',
-            'kendaraan'
+            'kendaraans',
+            'pajakHampirJatuhTempo',
         ));
     }
 }

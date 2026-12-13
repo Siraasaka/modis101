@@ -5,146 +5,162 @@
     <div class="d-sm-flex align-items-center justify-content-between mb-4">
         <h1 class="h3 mb-0 text-gray-800">Data Kendaraan</h1>
         <div class="flex gap-2">
-            <a href="#" class="btn btn-primary" data-toggle="modal" data-target="#createModal">
+            <a href="#" class="btn btn-primary shadow mb-4" data-toggle="modal" data-target="#createModal">
                 <i class="fas fa-plus fa-sm text-white-50"></i> Tambah Kendaraan</a>
+            <div class="dropdown d-inline-block">
+                <button class="btn btn-secondary dropdown-toggle shadow mb-4" type="button" id="exportDropdown"
+                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <i class="fas fa-download fa-sm text-white-50 "></i> Export
+                </button>
+                <div class="dropdown-menu" aria-labelledby="exportDropdown">
+                    <a class="dropdown-item" href="{{ url('/kendaraan/export/excel') }}">Excel</a>
+                    <a class="dropdown-item" href="{{ url('/kendaraan/export/pdf') }}">PDF</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search and Filter Form -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Filter dan Pencarian</h6>
+        </div>
+        <div class="card-body">
+            <form action="{{ url('/kendaraan') }}" method="GET">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="search">Cari Kendaraan:</label>
+                        <input type="text" class="form-control" id="search" name="search"
+                            placeholder="NUP, merek, nomor polisi..." value="{{ request('search') }}">
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label for="jenis_kendaraan">Jenis Kendaraan:</label>
+                        <select class="form-control" id="jenis_kendaraan" name="jenis_kendaraan">
+                            <option value="">Semua Jenis</option>
+                            <option value="roda_dua" {{ request('jenis_kendaraan') == 'roda_dua' ? 'selected' : '' }}>Roda
+                                Dua</option>
+                            <option value="roda_empat" {{ request('jenis_kendaraan') == 'roda_empat' ? 'selected' : '' }}>
+                                Roda Empat</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label for="status_kendaraan">Status Kendaraan:</label>
+                        <select class="form-control" id="status_kendaraan" name="status_kendaraan">
+                            <option value="">Semua Status</option>
+                            <option value="tersedia" {{ request('status_kendaraan') == 'tersedia' ? 'selected' : '' }}>
+                                Tersedia</option>
+                            <option value="terpakai" {{ request('status_kendaraan') == 'terpakai' ? 'selected' : '' }}>
+                                Terpakai</option>
+                            <option value="service" {{ request('status_kendaraan') == 'service' ? 'selected' : '' }}>Service
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 mb-3 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-search fa-sm"></i> Terapkan
+                        </button>
+                    </div>
+                </div>
+            </form>
         </div>
     </div>
 
     {{-- Table --}}
-    <div class="table-container">
-        <table>
-            <thead>
-                <tr>
-                    {{-- <th>ID</th> --}}
-                    {{-- <th>No</th> --}}
-                    <th>NUP</th>
-                    <th>Jenis Kendaraan</th>
-                    <th>Merek</th>
-                    <th>Nomor Polisi</th>
-                    <th>Nomor Rangka</th>
-                    <th>Nomor Mesin</th>
-                    <th>Tahun Pembuatan</th>
-                    <th>Nama Pemilik</th>
-                    <th>Tanggal Pajak</th>
-                    <th>STNK</th>
-                    <th>Status</th>
-                    {{-- <th>Jadwal Servis</th> --}}
-                    <th>Aksi</th>
-                </tr>
-            </thead>
-            @if ($kendaraans->isEmpty())
-                <tbody>
+    <div class="table-container shadow mb-4 sticky-top">
+        <div class="table-header">
+            <h6 class="m-0 font-weight-bold text-primary">Daftar Kendaraan</h6>
+        </div>
+        <div class="table-responsive">
+            <table width="100%" cellspacing="0">
+                <thead>
                     <tr>
-                        <td colspan="12">
-                            <p>Tidak ada Data</p>
-                        </td>
+                        <th>NUP</th>
+                        <th>Jenis</th>
+                        <th>Merek</th>
+                        <th>Nomor Polisi</th>
+                        <th>Tahun</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
                     </tr>
-                </tbody>
-            @else
+                </thead>
                 <tbody>
-                    @foreach ($kendaraans as $item)
+                    @if ($kendaraans->isEmpty())
                         <tr>
-
-                            {{-- <td>{{ $item->id }}</td> --}}
-                            {{-- <td>{{ $loop->iteration }}</td> --}}
-                            <td>{{ $item->nup }}</td>
-                            <td>
-                                @if ($item->jenis_kendaraan == 'roda_empat')
-                                    <span>Roda Empat</span>
-                                @else
-                                    <span>Roda Dua</span>
-                                @endif
-                            </td>
-                            <td>{{ $item->merek_kendaraan }}</td>
-                            <td>{{ $item->nomor_polisi }}</td>
-                            <td>{{ $item->nomor_rangka }}</td>
-                            <td>{{ $item->nomor_mesin }}</td>
-                            <td>{{ $item->tahun_pembuatan }}</td>
-                            <td>{{ $item->nama_pemilik }}</td>
-                            <td>{{ $item->pajak_jatuh_tempo }}</td>
-                            <td>{{ $item->stnk_kadaluarsa }}</td>
-                            <td>
-                                @if ($item->status_kendaraan == 'terpakai')
-                                    <span class="status in-use">Digunakan</span>
-                                @elseif($item->status_kendaraan == 'service')
-                                    <span class="status service">Servis</span>
-                                @else
-                                    <span class="status available">Tersedia</span>
-                                @endif
-                            </td>
-
-
-
-                            {{-- bagian aksi --}}
-                            <td class="teks-center">
-                                <div class="d-flex justify-content-center gap-1">
-                                    <button class="btn btn-sm btn-warning mr-1" data-toggle="modal" data-target="#editModal"
-                                        data-id="{{ $item->id }}" data-nup="{{ $item->nup }}"
-                                        data-jenis="{{ $item->jenis_kendaraan }}"
-                                        data-merek="{{ $item->merek_kendaraan }}" data-nopol="{{ $item->nomor_polisi }}"
-                                        data-rangka="{{ $item->nomor_rangka }}" data-mesin="{{ $item->nomor_mesin }}"
-                                        data-pembuatan="{{ $item->tahun_pembuatan }}"
-                                        data-pemilik="{{ $item->nama_pemilik }}"
-                                        data-pajak="{{ $item->pajak_jatuh_tempo }}"
-                                        data-stnk="{{ $item->stnk_kadaluarsa }}">
-                                        <i class="fas fa-pen"></i>
-                                    </button>
-
-                                    <button type="button" class="btn btn-sm btn-danger mr-1" data-bs-toggle="modal"
-                                        data-bs-target="#konfirmasiHapus{{ $item->id }}">
-                                        <i class="fas fa-trash"></i>
-                                    </button>
-
-                                    <button class="btn btn-sm btn-success" data-toggle="modal" data-target="#pinjamModal"
-                                        data-id="{{ $item->id }}">
-                                        <i class="fas fa-calendar-check"></i>
-                                    </button>
-                                </div>
-                            </td>
+                            <td colspan="7" class="text-center">Tidak ada data kendaraan</td>
                         </tr>
-                        @include('pages.kendaraan.konfirmasi-hapus')
-                    @endforeach
+                    @else
+                        @foreach ($kendaraans as $k)
+                            <tr>
+                                <td>{{ $k->nup }}</td>
+                                <td>
+                                    @if ($k->jenis_kendaraan == 'roda_dua')
+                                        Roda Dua
+                                    @else
+                                        Roda Empat
+                                    @endif
+                                </td>
+                                <td>{{ $k->merek_kendaraan }}</td>
+                                <td>{{ $k->nomor_polisi }}</td>
+                                <td>{{ $k->tahun_pembuatan }}</td>
+                                <td>
+                                    @if ($k->status_kendaraan == 'tersedia')
+                                        <span class="status available">Tersedia</span>
+                                    @elseif ($k->status_kendaraan == 'terpakai')
+                                        <span class="status in-use">Terpakai</span>
+                                    @elseif ($k->status_kendaraan == 'service')
+                                        <span class="status service">Service</span>
+                                    @endif
+                                </td>
+                                <td>
+                                    <div class="d-flex justify-content-center">
+                                        <button class="btn btn-info btn-sm mr-1" data-toggle="modal"
+                                            data-target="#detailModal{{ $k->id }}">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-warning btn-sm mr-1" data-toggle="modal"
+                                            data-target="#editModal{{ $k->id }}">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-danger btn-sm" data-toggle="modal"
+                                            data-target="#deleteModal{{ $k->id }}">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
+                    @endif
                 </tbody>
-            @endif
-        </table>
-
-        {{-- include modal partials --}}
-        @include('pages.kendaraan.modal-create')
-        @include('pages.kendaraan.modal-edit')
-        @include('pages.kendaraan.modal-pinjam')
-        @include('pages.kendaraan.modal-servis')
+            </table>
+        </div>
+        <div class="pagination-container py-3 px-4 flex-column align-items-end sticky-bottom">
+            <div>
+                {{ $kendaraans->links('vendor.pagination.modern') }}
+            </div>
+        </div>
     </div>
+
+    {{-- Include modal partials --}}
+    @foreach ($kendaraans as $k)
+        @include('pages.kendaraan.edit-modal', ['k' => $k])
+        @include('pages.kendaraan.detail-modal', ['k' => $k])
+        @include('pages.kendaraan.delete-modal', ['k' => $k])
+    @endforeach
+
+    @include('pages.kendaraan.create-modal')
+
 @endsection
 
 @section('scripts')
     <script>
-        // Edit modal fill
-        $('#editModal').on('show.bs.modal', function(e) {
-            var btn = $(e.relatedTarget);
-            var modal = $(this);
-            modal.find('form').attr('action', '/kendaraan/' + btn.data('id'));
-            modal.find('input[name=nup]').val(btn.data('nup'));
-            modal.find('select[name=jenis_kendaraan]').val(btn.data('jenis'));
-            modal.find('input[name=merek_kendaraan]').val(btn.data('merek'));
-            modal.find('input[name=nomor_polisi]').val(btn.data('nopol'));
-            modal.find('input[name=nomor_rangka]').val(btn.data('rangka'));
-            modal.find('input[name=nomor_mesin]').val(btn.data('mesin'));
-            modal.find('input[name=tahun_pembuatan]').val(btn.data('pembuatan'));
-            modal.find('input[name=nama_pemilik]').val(btn.data('pemilik'));
-            modal.find('input[name=pajak_jatuh_tempo]').val(btn.data('pajak'));
-            modal.find('input[name=stnk_kadaluarsa]').val(btn.data('stnk'));
-        });
-
-        // Pinjam modal
-        $('#pinjamModal').on('show.bs.modal', function(e) {
-            var btn = $(e.relatedTarget);
-            $(this).find('input[name=kendaraan_id]').val(btn.data('id'));
-        });
-
-        // Servis modal
-        $('#servisModal').on('show.bs.modal', function(e) {
-            var btn = $(e.relatedTarget);
-            $(this).find('input[name=kendaraan_id]').val(btn.data('id'));
+        $(document).ready(function() {
+            // Reset filter form when reset button is clicked
+            $('#resetFilter').click(function() {
+                $('#search').val('');
+                $('#jenis_kendaraan').val('');
+                $('#status_kendaraan').val('');
+                $(this).closest('form').submit();
+            });
         });
     </script>
 @endsection

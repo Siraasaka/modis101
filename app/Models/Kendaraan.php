@@ -24,13 +24,15 @@ class Kendaraan extends Model
         'status_kendaraan'
     ];
 
+    protected $casts = [
+        'nup' => 'integer',
+        'tahun_pembuatan' => 'integer',
+        'stnk_kadaluarsa' => 'integer',
+        'pajak_jatuh_tempo' => 'date',
+    ];
+
     public function Pinjam()
     {
         return $this->hasMany(Peminjaman::class);
-    }
-
-    public function services()
-    {
-        return $this->hasMany(Service::class);
     }
 }

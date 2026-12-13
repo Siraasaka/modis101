@@ -3,17 +3,17 @@
 @section('content')
     <!-- Page Heading -->
     <div class="d-sm-flex align-items-center justify-content-between mb-4">
-        <h1 class="h3 mb-0 text-gray-800">Dashboard</h1>
-        <button class="btn btn-primary" data-toggle="modal" data-target="#exportModal">
+        <h1 class="h3 mb-0 text-gray-800 ">Dashboard</h1>
+        <button class="btn btn-primary shadow mb-4" data-toggle="modal" data-target="#exportModal">
             <i class="fas fa-file-export mr-1"></i> Export
         </button>
 
     </div>
 
     <div class="row">
-        <!-- Total Kendaraan Card Example -->
+        <!-- Total Kendaraan Card -->
         <div class="col-xl-3 col-md-6 mb-4">
-            <div class="card border-bottom-primary shadow h-100 py-2">
+            <div class="card border-bottom-primary shadow mb-4">
                 <div class="card-body">
                     <div class="row no-gutters align-items-center">
                         <div class="col mr-2">
@@ -27,9 +27,9 @@
         </div>
 
 
-        <!-- Kendaraan Tersedia Card Example -->
+        <!-- Kendaraan Tersedia Card -->
         <div class="col-xl-3 col-md-6 mb-4">
-            <div class="card border-bottom-primary shadow h-100 py-2">
+            <div class="card border-bottom-primary shadow mb-4">
                 <div class="card-body">
                     <div class="row no-gutters align-items-center">
                         <div class="col mr-2">
@@ -42,9 +42,9 @@
             </div>
         </div>
 
-        <!-- Sedang Digunakan Card Example -->
+        <!-- Sedang Digunakan Card -->
         <div class="col-xl-3 col-md-6 mb-4">
-            <div class="card border-bottom-primary shadow h-100 py-2">
+            <div class="card border-bottom-primary shadow mb-4">
                 <div class="card-body">
                     <div class="row no-gutters align-items-center">
                         <div class="col mr-2">
@@ -57,14 +57,14 @@
             </div>
         </div>
 
-        <!-- Servis Terjadwal Card Example -->
+        <!-- Servis Terjadwal Card -->
         <div class="col-xl-3 col-md-6 mb-4">
-            <div class="card border-bottom-primary shadow h-100 py-2">
+            <div class="card border-bottom-primary shadow mb-4">
                 <div class="card-body">
                     <div class="row no-gutters align-items-center">
                         <div class="col mr-2">
                             <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
-                                Service Terjadwal</div>
+                                Sedang Service</div>
                             <div class="h5 mb-2 font-weight-bold text-gray-800 text-center p-3">{{ $service }}</div>
                         </div>
                     </div>
@@ -74,8 +74,10 @@
     </div>
 
     <!-- Tabel Peminjaman Terakhir -->
-    <div class="table-container">
-        <h4 class="mb-3">Peminjaman Terakhir</h4>
+    <div class="table-container shadow mb-4">
+        <div class="table-header">
+            <h6 class="m-0 font-weight-bold text-primary">Peminjaman Aktif</h6>
+        </div>
         <div class="table-responsive">
             <table>
                 <thead>
@@ -128,9 +130,72 @@
                 </tbody>
             </table>
         </div>
+        <div class="pagination-container py-3 px-4 flex-column align-items-end">
+            {{ $peminjaman_terakhir->links('vendor.pagination.modern') }}
+        </div>
     </div>
 
-    <!-- Include Modal Form Peminjaman -->
-    @include('pages.peminjaman.create-peminjaman', ['kendaraan' => $kendaraan])
-    @include('pages.kendaraan.export')
+    {{-- Table Pajak Terdekat --}}
+    <div class="table-container shadow mb-4">
+        <div class="table-header">
+            <h6 class="m-0 font-weight-bold text-primary">Jatuh Tempo Pembayaran Pajak</h6>
+        </div>
+        <div class="table-responsive">
+            <table width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>NUP</th>
+                        <th>Jenis</th>
+                        <th>Merek</th>
+                        <th>Nomor Polisi</th>
+                        <th>Tanggal Pajak</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if ($pajakHampirJatuhTempo->isEmpty())
+                        <tr>
+                            <td colspan="7" class="text-center">Tidak ada data kendaraan</td>
+                        </tr>
+                    @else
+                        @foreach ($pajakHampirJatuhTempo as $p)
+                            <tr>
+                                <td>{{ $p->nup }}</td>
+                                <td>
+                                    @if ($p->jenis_kendaraan == 'roda_dua')
+                                        Roda Dua
+                                    @else
+                                        Roda Empat
+                                    @endif
+                                </td>
+                                <td>{{ $p->merek_kendaraan }}</td>
+                                <td>{{ $p->nomor_polisi }}</td>
+                                <td>{{ $p->pajak_jatuh_tempo->format('d-m-Y') }}</td>
+                                <td>
+                                    <div class="d-flex justify-content-center">
+                                        <button class="btn btn-info btn-sm mr-1" data-toggle="modal"
+                                            data-target="#detailModal{{ $p->id }}">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
+                    @endif
+                </tbody>
+            </table>
+        </div>
+        <div class="pagination-container py-3 px-4 flex-column align-items-end">
+            <div>
+                {{ $pajakHampirJatuhTempo->links('vendor.pagination.modern') }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Include Modal -->
+    @include('pages.export-modal')
+    @foreach ($pajakHampirJatuhTempo as $k)
+        @include('pages.kendaraan.detail-modal', ['k' => $k])
+    @endforeach
+
 @endsection

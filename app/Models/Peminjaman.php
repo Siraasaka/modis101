@@ -9,6 +9,8 @@ class Peminjaman extends Model
 {
     use HasFactory;
 
+    protected $table = 'peminjamans';
+
     protected $fillable = [
         'kendaraan_id',
         'nama_peminjam',
@@ -16,7 +18,7 @@ class Peminjaman extends Model
         'pangkat',
         'jabatan',
         'unit_kerja',
-        'alamat',
+        'lokasi_tujuan',
         'tanggal_pinjam',
         'tanggal_kembali',
         'keperluan',

@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Pagination\Paginator;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +20,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Gunakan Bootstrap untuk styling pagination
+        Paginator::useBootstrap();
+
+        // Atau gunakan view custom kita
+        // Paginator::defaultView('vendor.pagination.modern');
+        // Paginator::defaultSimpleView('vendor.pagination.simple-modern');
     }
 }

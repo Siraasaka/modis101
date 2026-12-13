@@ -2,12 +2,14 @@
     {{-- <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar"> --}}
 
     <!-- Sidebar - Brand -->
-    <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
+    <a class="sidebar-brand d-flex align-items-center justify-content-center" href="/">
         <div class="sidebar-brand-icon">
-            <i class="fas fa-truck"></i>
-            <!-- <i class="fas fa-laugh-wink"></i> -->
+            <i class="fas fa-car"></i>
         </div>
-        <div class="sidebar-brand-text mx-3">MODIS101</div>
+        <div class="sidebar-brand-text mx-3">
+            MODIS101
+            <div style="font-size: 0.7rem; font-weight: normal;">Manajemen Kendaraan</div>
+        </div>
     </a>
 
     <!-- Divider -->
@@ -37,7 +39,7 @@
 
     <li class="nav-item {{ request()->is('peminjaman*') ? 'active' : '' }}">
         <a class="nav-link" href="/peminjaman">
-            <i class="fas fa-fw fa-calendar-week"></i>
+            <i class="fas fa-fw fa-calendar-alt"></i>
             <span>Peminjaman</span></a>
     </li>
 

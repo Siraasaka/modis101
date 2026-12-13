@@ -52,8 +52,8 @@
                         <input type="date" class="form-control" value="{{ $p->tanggal_kembali }}" readonly>
                     </div>
                     <div class="form-group col-md-12">
-                        <label>Alamat</label>
-                        <textarea class="form-control" readonly>{{ $p->alamat }}</textarea>
+                        <label>Lokasi Tujuan</label>
+                        <textarea class="form-control" readonly>{{ $p->lokasi_tujuan }}</textarea>
                     </div>
                     <div class="form-group col-md-12">
                         <label>Keperluan</label>

@@ -2,7 +2,6 @@
 <html lang="en">
 
 <head>
-
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -22,6 +21,12 @@
 
     <!-- Custom CSS -->
     <link href="{{ asset('template/css/anto-table.css') }}" rel="stylesheet">
+    <link href="{{ asset('template/css/pagination.css') }}" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+
+    @stack('styles')
 </head>
 
 <body id="page-top">
@@ -46,6 +51,9 @@
 
                 <!-- Begin Page Content -->
                 <div class="container-fluid h-100">
+                    <!-- Notification Component -->
+                    @include('components.notification')
+
                     @yield('content')
 
                 </div>
@@ -107,7 +115,21 @@
     <script src="{{ asset('template/js/demo/chart-pie-demo.js') }}"></script>
     <script src="{{ asset('template/js/sidebar.js') }}"></script>
 
+    <!-- Auto-dismiss notifications after 5 seconds -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Auto-dismiss alerts after 5 seconds
+            setTimeout(function() {
+                const alerts = document.querySelectorAll('.alert');
+                alerts.forEach(function(alert) {
+                    $(alert).alert('close');
+                });
+            }, 5000);
+        });
+    </script>
+
     @yield('scripts')
+    @stack('scripts')
 
 </body>
 

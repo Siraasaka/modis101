@@ -1,45 +1,56 @@
-# Modis101
+# MODIS101
 
-Aplikasi web inventaris dan peminjaman **kendaraan dinas** untuk sebuah instansi pemerintah. Dibuat sebagai proyek **Kerja Praktik** (Januari–Juni 2025) dan sudah diserahkan ke instansi tersebut.
+Sistem manajemen kendaraan dinas berbasis web. Dibuat sebagai proyek **Kerja Praktik** (Januari–Juni 2025) dan sudah diserahkan ke instansi terkait. Nama MODIS101 adalah singkatan dari **Mo**tor **Dis**nas.
 
-Modis = **Mo**tor **Dis**nas. Aplikasi mencatat data kendaraan, status pemakaian, peminjaman, jadwal servis, serta menyediakan ekspor laporan.
+Aplikasi ini mencatat data kendaraan, memantau status pemakaian, mengelola peminjaman, dan mengekspor laporan ke Excel maupun PDF.
+
+![Dashboard MODIS101](docs/screenshots/beranda.png)
+
+## Fitur
+
+### Dashboard
+- Ringkasan jumlah kendaraan: total, tersedia, sedang dipakai, dan sedang service.
+- Daftar peminjaman yang masih aktif.
+- Kendaraan yang pajaknya jatuh tempo dalam 30 hari ke depan.
+
+### Kendaraan
+- CRUD data kendaraan lewat modal: NUP (unik), jenis (roda dua/roda empat), merek, nomor polisi, nomor rangka, nomor mesin, tahun pembuatan, nama pemilik, jatuh tempo pajak, dan masa berlaku STNK.
+- Pencarian berdasarkan NUP, merek, nomor polisi, nomor rangka, nomor mesin, atau nama pemilik.
+- Filter jenis kendaraan dan status (`tersedia`, `terpakai`, `service`).
+- Pagination dan *soft delete*.
+- Ekspor daftar kendaraan ke **Excel** dan **PDF**.
+
+![Data kendaraan](docs/screenshots/kendaraan.png)
+
+### Peminjaman
+- Form peminjaman: kendaraan, nama peminjam, NIP, pangkat, jabatan, unit kerja, tujuan, tanggal pinjam/kembali, dan keperluan.
+- Pencarian berdasarkan nama peminjam, NIP, unit kerja, merek kendaraan, atau nomor polisi.
+- Filter jenis kendaraan dan status peminjaman.
+- Menandai peminjaman selesai otomatis mengembalikan status kendaraan menjadi `tersedia`.
+- Ekspor data peminjaman ke **Excel** dan **PDF**.
+
+![Data peminjaman](docs/screenshots/peminjaman.png)
 
 ## Stack
 
 | Bagian | Teknologi |
 |---|---|
 | Framework | Laravel 12 (PHP ^8.2) |
-| Database | MySQL / SQLite |
-| Tampilan | Blade + Bootstrap 5, tema [SB Admin 2](https://startbootstrap.com/theme/sb-admin-2/) |
+| Database | MySQL (default `.env.example` memakai SQLite) |
+| Tampilan | Blade + Bootstrap 4, tema [SB Admin 2](https://startbootstrap.com/theme/sb-admin-2/) |
 | Ekspor | `maatwebsite/excel` (XLSX), `barryvdh/laravel-dompdf` (PDF) |
-
-## Fitur
-
-**Kendaraan**
-- CRUD data kendaraan: NUP (unik), jenis (roda dua/roda empat), merek, nomor polisi, nomor rangka, nomor mesin, tahun pembuatan, nama pemilik, jatuh tempo pajak, masa berlaku STNK.
-- Status: `tersedia`, `terpakai`, `service`; penghapusan memakai soft delete.
-- Validasi lengkap dengan pesan berbahasa Indonesia.
-- Ekspor daftar kendaraan ke **Excel** dan **PDF**.
-
-**Peminjaman**
-- Catat peminjam (nama, NIP, pangkat, jabatan, unit kerja, alamat), tanggal pinjam/kembali, keperluan.
-- Status `dipinjam` → `selesai`, plus halaman riwayat.
-
-**Servis**
-- Jadwal servis, catatan, dan status `jadwal` → `sedang_dikerjakan` → `selesai`.
-
-**Dashboard**
-- Ringkasan jumlah kendaraan dan status pemakaian.
 
 ## Struktur
 
 ```
-app/Http/Controllers/    Dashboard, Kendaraan, Peminjaman, Service
-app/Models/              Kendaraan, Peminjaman, Service, User
-app/Exports/             KendaraanExport (Excel)
-resources/views/pages/   halaman + modal CRUD
+app/Http/Controllers/    Dashboard, Kendaraan, Peminjaman
+app/Models/              Kendaraan, Peminjaman, User
+app/Exports/             KendaraanExport, PeminjamanExport (Excel)
+app/Helpers/             NotificationHelper (flash message)
+database/migrations/     kendaraans, peminjaman
+database/seeders/        data contoh (fiktif)
+resources/views/pages/   halaman + modal CRUD + template export PDF
 resources/views/layouts/ layout SB Admin 2
-database/migrations/     kendaraans, peminjamen, services
 public/template/         aset tema SB Admin 2
 routes/web.php           seluruh rute aplikasi
 ```
@@ -50,22 +61,22 @@ routes/web.php           seluruh rute aplikasi
 composer install
 copy .env.example .env
 php artisan key:generate
-php artisan migrate
+php artisan migrate --seed
 php artisan serve
 ```
 
-Buka `http://127.0.0.1:8000`.
+Buka `http://127.0.0.1:8000`. Seeder sudah berisi data kendaraan dan peminjaman fiktif supaya aplikasi langsung bisa dicoba.
 
-* Default `.env.example` memakai **SQLite** (`DB_CONNECTION=sqlite`). Untuk MySQL, isi `DB_HOST`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` lalu ubah `DB_CONNECTION=mysql`.
-* Belum ada seeder data contoh; tambahkan data lewat menu Kendaraan.
-* Ekspor PDF membutuhkan ekstensi PHP `mbstring` dan `gd`.
+Untuk MySQL, isi `DB_HOST`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` di `.env`, lalu ubah `DB_CONNECTION=mysql`.
+
+Ekspor PDF membutuhkan ekstensi PHP `mbstring` dan `gd`.
 
 ## Batasan
 
-* **Tidak ada autentikasi.** Rute tidak memakai middleware `auth`, jadi aplikasi ini dirancang untuk jaringan lokal kantor. Jangan diekspos ke internet tanpa menambahkan login dan otorisasi.
-* Tidak ada test selain contoh bawaan Laravel (`tests/Feature/ExampleTest.php`).
-* Data pajak/STNK hanya dicatat, tidak ada pengingat otomatis.
-* Tema SB Admin 2 dipakai apa adanya (versi gratis), beberapa tautan demo bawaan tema masih ada.
+- **Tidak ada autentikasi.** Rute tidak memakai middleware `auth`, jadi aplikasi ini dirancang untuk jaringan lokal kantor. Jangan diekspos ke internet tanpa menambahkan login dan otorisasi.
+- Tidak ada test otomatis selain contoh bawaan Laravel.
+- Data pajak/STNK hanya dicatat, belum ada pengingat otomatis.
+- Tema SB Admin 2 dipakai apa adanya (versi gratis).
 
 ## Lisensi
 
@@ -73,4 +84,4 @@ Kode aplikasi: MIT. Tema SB Admin 2 mengikuti lisensi MIT dari Start Bootstrap.
 
 ---
 
-**Muhammad Ikhwan Maulana**, 2025. Dibuat sebagai proyek Kerja Praktik.
+**Muhammad Ikhwan Maulana**, 2025.

@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('peminjamen', function (Blueprint $table) {
+        Schema::create('peminjamans', function (Blueprint $table) {
             $table->id();
             $table->foreignId('kendaraan_id')->constrained('kendaraans')->onDelete('cascade');
             $table->string('nama_peminjam', 255)->nullable();
@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('pangkat', 100)->nullable();
             $table->string('jabatan', 255)->nullable();
             $table->string('unit_kerja', 255)->nullable();
-            $table->text('alamat')->nullable();
+            $table->text('lokasi_tujuan')->nullable();
             $table->date('tanggal_pinjam')->nullable();
             $table->date('tanggal_kembali')->nullable();
             $table->enum('status_pinjam', ['dipinjam', 'selesai']);
@@ -33,6 +33,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('peminjamen');
+        Schema::dropIfExists('peminjamans');
     }
 };

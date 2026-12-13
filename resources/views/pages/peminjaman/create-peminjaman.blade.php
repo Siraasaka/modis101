@@ -1,123 +1,104 @@
-<div class="modal fade" id="createPeminjamanModal" tabindex="-1" role="dialog">
+<!-- Modal Create Peminjaman -->
+<div class="modal fade" id="createPeminjamanModal" tabindex="-1" role="dialog" aria-labelledby="createPeminjamanModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
-        @if ($errors->any())
-            <div class="alert alert-danger">
-                <ul>
-                    @foreach ($errors->all() as $e)
-                        <li>{{ $e }}</li>
-                    @endforeach
-                </ul>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="createPeminjamanModalLabel">Buat Peminjaman Baru</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
             </div>
-        @endif
-        <form action="{{ route('peminjaman.store') }}" method="POST">
-            @csrf
-            <input type="hidden" name="kendaraan_id">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Form Peminjaman</h5>
-                    <button type="button" class="close" data-dismiss="modal">&times;</button>
-                </div>
+            <form action="{{ url('/peminjaman') }}" method="POST">
+                @csrf
                 <div class="modal-body">
-                    <div class="form-row">
-                        <div class="form-group col md 6">
-                            <label for="kendaraan_id">Pilih Kendaraan</label>
-                            <select class="form-control" id="kendaraan_id" name="kendaraan_id" required>
-                                <option value="">Pilih kendaraan</option>
-                                @foreach ($kendaraan as $item)
-                                    <option value="{{ $item->id }}">
-                                        {{ $item->merek_kendaraan }} - {{ $item->nomor_polisi }}
-                                        ({{ $item->status_kendaraan }})
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label for="kendaraanSelect" class="font-weight-bold">Kendaraan <span
+                                    class="text-danger">*</span></label>
+                            <select class="form-control" id="kendaraanSelect" name="kendaraan_id" required>
+                                <option value="">Pilih Kendaraan</option>
+                                @foreach ($kendaraan as $k)
+                                    <option value="{{ $k->id }}">
+                                        {{ $k->merek_kendaraan }} - {{ $k->nomor_polisi }}
+                                        ({{ $k->jenis_kendaraan == 'roda_dua' ? 'Roda Dua' : 'Roda Empat' }})
                                     </option>
                                 @endforeach
                             </select>
+                            <small class="form-text text-muted">Hanya menampilkan kendaraan yang tersedia</small>
                         </div>
+                    </div>
 
-                        <div class="form-group col-md-6">
-                            <label>Nama Peminjam</label>
-                            <input type="text" name="nama_peminjam"
-                                class="form-control @error('nama_peminjam') is-invalid @enderror"
-                                value="{{ old('nama_peminjam') }}" required>
-                            @error('nama_peminjam')
-                                <span class="invalid-feedback">{{ $message }}</span>
-                            @enderror
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="nama_peminjam" class="font-weight-bold">Nama Peminjam <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="nama_peminjam" name="nama_peminjam" required>
                         </div>
-                        <div class="form-group
-                                col-md-6">
-                            <label>NIP</label>
-                            <input type="text" name="nip" class="form-control @error('nip') is-invalid @enderror"
-                                value="{{ old('nip') }}" required>
-                            @error('nip')
-                                <span class="invalid-feedback">{{ $message }}</span>
-                            @enderror
+                        <div class="col-md-6 mb-3">
+                            <label for="nip" class="font-weight-bold">NIP <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="nip" name="nip" required>
                         </div>
-                        <div class="form-group col-md-6">
-                            <label>Pangkat/Golongan</label>
-                            <input type="text" name="pangkat"
-                                class="form-control @error('pangkat') is-invalid @enderror"
-                                value="{{ old('pangkat') }}" required>
-                            @error('pangkat')
-                                <span class="invalid-feedback">{{ $message }}</span>
-                            @enderror
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="pangkat" class="font-weight-bold">Pangkat <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="pangkat" name="pangkat" required>
                         </div>
-                        <div class="form-group col-md-6">
-                            <label>Jabatan</label>
-                            <input type="text" name="jabatan"
-                                class="form-control @error('jabatan') is-invalid @enderror"
-                                value="{{ old('jabatan') }}" required>
-                            @error('jabatan')
-                                <span class="invalid-feedback">{{ $message }}</span>
-                            @enderror
+                        <div class="col-md-6 mb-3">
+                            <label for="jabatan" class="font-weight-bold">Jabatan <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="jabatan" name="jabatan" required>
                         </div>
-                        <div class="form-group col-md-6">
-                            <label>Unit Kerja</label>
-                            <input type="text" name="unit_kerja"
-                                class="form-control @error('unit_kerja') is-invalid @enderror"
-                                value="{{ old('unit_kerja') }}" required>
-                            @error('unit_kerja')
-                                <span class="invalid-feedback">{{ $message }}</span>
-                            @enderror
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label for="unit_kerja" class="font-weight-bold">Unit Kerja <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="unit_kerja" name="unit_kerja" required>
                         </div>
-                        <div class="form-group col-md-6">
-                            <label>Tanggal Pinjam</label>
-                            <input type="date" name="tanggal_pinjam"
-                                class="form-control @error('tanggal_pinjam') is-invalid @enderror"
-                                value="{{ old('tanggal_pinjam') }}" required>
-                            @error('tanggal_pinjam')
-                                <span class="invalid-feedback">{{ $message }}</span>
-                            @enderror
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="tanggal_pinjam" class="font-weight-bold">Tanggal Pinjam <span
+                                    class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="tanggal_pinjam" name="tanggal_pinjam"
+                                required>
                         </div>
-                        <div class="form-group col-md-6">
-                            <label>Tanggal Kembali</label>
-                            <input type="date" name="tanggal_kembali"
-                                class="form-control @error('tanggal_kembali') is-invalid @enderror"
-                                value="{{ old('tanggal_kembali') }}" required>
-                            @error('tanggal_kembali')
-                                <span class="invalid-feedback">{{ $message }}</span>
-                            @enderror
+                        <div class="col-md-6 mb-3">
+                            <label for="tanggal_kembali" class="font-weight-bold">Tanggal Kembali <span
+                                    class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="tanggal_kembali" name="tanggal_kembali"
+                                required>
                         </div>
-                        <div class="form-group col-md-12">
-                            <label>Alamat</label>
-                            <textarea name="alamat" class="form-control @error('alamat') is-invalid @enderror" value="{{ old('alamat') }}"
-                                required></textarea>
-                            @error('alamat')
-                                <span class="invalid-feedback">{{ $message }}</span>
-                            @enderror
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label for="lokasi_tujuan" class="font-weight-bold">Lokasi Tujuan<span
+                                    class="text-danger">*</span></label>
+                            <textarea class="form-control" id="lokasi_tujuan" name="lokasi_tujuan" rows="2" required></textarea>
                         </div>
-                        <div class="form-group col-md-12">
-                            <label>Keperluan</label>
-                            <textarea name="keperluan" class="form-control @error('keperluan') is-invalid @enderror" value="{{ old('keperluan') }}"
-                                required></textarea>
-                            @error('keperluan')
-                                <span class="invalid-feedback">{{ $message }}</span>
-                            @enderror
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label for="keperluan" class="font-weight-bold">Keperluan <span
+                                    class="text-danger">*</span></label>
+                            <textarea class="form-control" id="keperluan" name="keperluan" rows="2" required></textarea>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-primary">Pinjam</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>
+                    <button type="submit" class="btn btn-primary">Simpan</button>
                 </div>
-            </div>
-        </form>
+            </form>
+        </div>
     </div>
 </div>

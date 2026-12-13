@@ -6,10 +6,15 @@
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     margin-bottom: 2rem;
     max-height: 600px;
-    overflow-y: auto;
+    overflow: hidden; /* Ganti overflow-y: auto menjadi hidden di container utama */
+    display: flex;
+    flex-direction: column;
 }
 
 .table-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -20,6 +25,9 @@ table {
     width: 100%;
     border-collapse: collapse;
     font-size: 0.875rem;
+    flex: 1; /* Mengambil sisa ruang tersedia */
+    overflow-y: auto; /* Terapkan scroll hanya di bagian konten tabel */
+    overflow-x: auto; /* Untuk handling tabel lebar pada layar kecil */
 }
 
 thead th {
@@ -28,6 +36,10 @@ thead th {
     border-bottom: 1px solid #e5e7eb;
     color: #6b7280;
     font-weight: 600;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: white;
 }
 
 tbody td {

@@ -1,0 +1,79 @@
+/* Tambahkan CSS berikut di file anto-table.css atau di file CSS terpisah */
+
+/* Modifikasi .table-container untuk mendukung sticky header dan pagination */
+.table-container {
+    position: relative; /* Tetap gunakan relative untuk container utama */
+    background: white;
+    padding: 0; /* Hapus padding agar header dan pagination bisa menempel di tepi */
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+    max-height: 600px;
+    overflow: hidden; /* Ganti overflow-y: auto menjadi hidden di container utama */
+    display: flex;
+    flex-direction: column; /* Penting untuk layout bertingkat */
+}
+
+/* Modifikasi .table-header agar sticky */
+.table-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 1.5rem 1rem 1.5rem; /* Atur padding khusus untuk header */
+    margin-bottom: 0; /* Hapus margin bottom */
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* Container baru untuk area scroll tabel */
+.table-scroll-container {
+    flex: 1; /* Mengambil sisa ruang tersedia */
+    overflow-y: auto; /* Terapkan scroll hanya di bagian konten tabel */
+    overflow-x: auto; /* Untuk handling tabel lebar pada layar kecil */
+    padding: 0 1.5rem; /* Tambahkan padding di kiri-kanan */
+}
+
+/* Membuat thead sticky */
+table thead {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: white;
+}
+
+/* Tambahkan shadow ketika di-scroll */
+table thead::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: rgba(0, 0, 0, 0.05);
+}
+
+/* Styling pagination container untuk sticky */
+.pagination-container {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    background: white;
+    padding: 1rem 1.5rem; /* Tambahkan padding yang konsisten */
+    border-top: 1px solid #e5e7eb;
+    margin: 0; /* Hapus margin */
+}
+
+/* Fix untuk meningkatkan kompatibilitas di browser */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+/* Tambahkan style untuk memastikan thead bersih tanpa transparansi */
+thead th {
+    background: white;
+}
