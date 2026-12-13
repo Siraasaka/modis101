@@ -1,6 +1,6 @@
 # Modis101
 
-Aplikasi web inventaris dan peminjaman **kendaraan dinas** untuk sebuah instansi pemerintah (instansi pemerintah). Dibuat sebagai proyek **Kerja Praktik** (Januari–Juni 2025) dan sudah diserahkan ke bagian umum kantor.
+Aplikasi web inventaris dan peminjaman **kendaraan dinas** untuk sebuah instansi pemerintah. Dibuat sebagai proyek **Kerja Praktik** (Januari–Juni 2025) dan sudah diserahkan ke instansi tersebut.
 
 Modis = **Mo**tor **Dis**nas. Aplikasi mencatat data kendaraan, status pemakaian, peminjaman, jadwal servis, serta menyediakan ekspor laporan.
 
@@ -73,4 +73,4 @@ Kode aplikasi: MIT. Tema SB Admin 2 mengikuti lisensi MIT dari Start Bootstrap.
 
 ---
 
-**Muhammad Ikhwan Maulana** — Kerja Praktik di sebuah instansi pemerintah, 2025.
+**Muhammad Ikhwan Maulana**, 2025. Dibuat sebagai proyek Kerja Praktik.
